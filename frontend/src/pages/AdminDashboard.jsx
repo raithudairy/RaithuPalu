@@ -24,6 +24,7 @@ import api from '../services/api'
 import { useToast } from '../context/ToastContext'
 import { SkeletonCard } from '../components/Skeleton'
 import { useAuth } from '../context/useAuth.js'
+import '../layouts/AdminLayout.css'
 import './AdminDashboard.css'
 
 const currency = (value = 0) =>
@@ -141,7 +142,7 @@ function AdminDashboard() {
     }
 
     return (
-        <div className="admin-layout">
+        <div className="admin-layout admin-dashboard-page">
             <aside className={`admin-sidebar ${sidebarOpen ? 'open' : ''}`}>
                 <div className="admin-sidebar-brand">
                     <span className="admin-brand-icon"><Milk size={25} /></span>

@@ -760,7 +760,7 @@
 }
 
 .customer-confirm-cancel {
-  border: 1px solid #dfe8e0 !important;
+  border: 1px solid #dfe8e0;
   background: #fff;
   color: #52675a;
 }
@@ -874,4 +874,257 @@ body[data-theme="dark"] .customers-refresh { color: #d8e8dc; background: #24382a
   .customers-header h1 { font-size: 23px; }
   .customers-header-actions .customers-button { width: 100%; }
   .customers-pagination { align-items: flex-start; flex-direction: column; gap: 10px; }
+}
+
+/* Natural dairy theme surfaces and text */
+.customers-page {
+  color: var(--theme-text);
+  background: var(--theme-page);
+}
+
+.customers-page .customers-topbar,
+.customers-page .customers-refresh,
+.customers-page .customers-search,
+.customers-page .customers-filter,
+.customers-page .customers-view-button,
+.customers-page .customers-pagination button,
+.customers-page .customers-modal-header button,
+.customers-page .customer-confirm-cancel {
+  border-color: var(--theme-border);
+}
+
+.customers-page .customers-topbar,
+.customers-page .customers-refresh,
+.customers-page .customers-filter,
+.customers-page .customers-view-button,
+.customers-page .customers-pagination button,
+.customers-page .customers-modal-header button,
+.customers-page .customer-confirm-cancel {
+  color: var(--color-forest);
+  background: var(--theme-surface);
+}
+
+.customers-page .customers-summary,
+.customers-page .customers-table-card,
+.customers-page .customers-modal,
+.customers-page .customer-confirm-dialog {
+  border-color: var(--card-border);
+  color: var(--theme-text);
+  background: var(--card-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.customers-page .customers-search {
+  color: var(--theme-muted);
+  background: var(--control-surface);
+}
+
+.customers-page .customers-search input,
+.customers-page .customers-filter,
+.customers-page .customers-schedule-fields select {
+  color: var(--theme-text);
+  background: var(--control-surface);
+}
+
+.customers-page .customers-search input::placeholder {
+  color: var(--theme-muted);
+  opacity: 1;
+}
+
+.customers-page .customers-filter option {
+  color: var(--theme-text);
+  background: var(--control-surface);
+}
+
+.customers-page .customers-topbar h1,
+.customers-page .customers-table-heading h2,
+.customers-page .customers-modal-header h2,
+.customers-page .customers-profile-heading h3,
+.customers-page .customers-schedule-heading h3,
+.customers-page .customers-back-link,
+.customers-page .customers-name-cell {
+  color: var(--color-forest);
+}
+
+.customers-page .customers-topbar p,
+.customers-page .customers-eyebrow,
+.customers-page .customers-summary span,
+.customers-page .customers-table-heading p,
+.customers-page .customers-table-heading > span,
+.customers-page .customers-pagination > span,
+.customers-page .customers-state,
+.customers-page .customers-modal-header span,
+.customers-page .customers-detail-grid span,
+.customers-page .customers-schedule-fields label,
+.customers-page .customers-schedule-heading p,
+.customers-page .customers-account-actions span {
+  color: var(--theme-muted);
+}
+
+.customers-page .customers-summary strong,
+.customers-page .customers-detail-grid strong,
+.customers-page .customers-account-actions strong,
+.customers-page .customers-pagination strong,
+.customers-page .customers-state strong {
+  color: var(--theme-text);
+}
+
+.customers-page .customers-summary-icon,
+.customers-page .customers-avatar,
+.customers-page .customers-profile-avatar {
+  color: var(--color-forest);
+  background: var(--color-leaf);
+}
+
+.customers-page .customers-table-heading,
+.customers-page .customers-modal-header,
+.customers-page .customers-schedule-section,
+.customers-page .customers-account-actions {
+  border-color: var(--theme-border);
+}
+
+.customers-page .customers-table th {
+  color: var(--theme-muted);
+  background: var(--table-header-surface);
+}
+
+.customers-page .customers-table td {
+  color: var(--theme-text);
+  border-color: var(--table-row-border);
+}
+
+.customers-page .customers-table tbody tr:hover,
+.customers-page .customers-view-button:hover,
+.customers-page .customers-refresh:hover,
+.customers-page .customers-modal-header button:hover {
+  background: var(--color-leaf);
+}
+
+.customers-page .customers-status.active,
+.customers-page .customers-activate-button {
+  color: var(--color-success);
+  background: var(--color-leaf);
+}
+
+.customers-page .customers-status.inactive,
+.customers-page .customers-deactivate-button,
+.customers-page .customer-confirm-icon {
+  color: var(--color-danger);
+  background: #fcebea;
+}
+
+.customers-page .customers-detail-grid {
+  background: var(--theme-page);
+}
+
+.customers-page .customers-schedule-fields select {
+  border-color: var(--control-border);
+}
+
+.customers-page .customers-search:focus-within {
+  border-color: var(--color-sage);
+  outline: 3px solid var(--color-sage);
+  outline-offset: 1px;
+}
+
+.customers-page button:focus-visible,
+.customers-page select:focus-visible {
+  outline: 3px solid var(--color-sage);
+  outline-offset: 2px;
+}
+
+.customers-page .customers-notice {
+  color: var(--color-success);
+  background: var(--color-leaf);
+}
+
+.customers-page .customers-alert {
+  color: var(--color-danger);
+  background: #fff3f1;
+  border-color: #e9c9c3;
+}
+
+:root[data-theme="dark"] .customers-page .customers-topbar h1,
+:root[data-theme="dark"] .customers-page .customers-table-heading h2,
+:root[data-theme="dark"] .customers-page .customers-modal-header h2,
+:root[data-theme="dark"] .customers-page .customers-profile-heading h3,
+:root[data-theme="dark"] .customers-page .customers-schedule-heading h3,
+:root[data-theme="dark"] .customers-page .customers-back-link,
+:root[data-theme="dark"] .customers-page .customers-name-cell,
+:root[data-theme="dark"] .customers-page .customers-summary strong,
+:root[data-theme="dark"] .customers-page .customers-detail-grid strong,
+:root[data-theme="dark"] .customers-page .customers-account-actions strong,
+:root[data-theme="dark"] .customers-page .customers-pagination strong,
+:root[data-theme="dark"] .customers-page .customers-state strong {
+  color: var(--theme-text);
+}
+
+:root[data-theme="dark"] .customers-page .customers-summary-icon,
+:root[data-theme="dark"] .customers-page .customers-avatar,
+:root[data-theme="dark"] .customers-page .customers-profile-avatar {
+  color: #c7dfc2;
+  background: #293a2b;
+}
+
+:root[data-theme="dark"] .customers-page .customers-schedule-heading {
+  color: #c7dfc2;
+}
+
+:root[data-theme="dark"] .customers-page .customers-status.active,
+:root[data-theme="dark"] .customers-page .customers-activate-button {
+  color: #c7dfc2;
+  background: #293a2b;
+}
+
+:root[data-theme="dark"] .customers-page .customers-status.inactive,
+:root[data-theme="dark"] .customers-page .customers-deactivate-button,
+:root[data-theme="dark"] .customers-page .customer-confirm-icon {
+  color: #ffd0d0;
+  background: #3a2526;
+}
+
+:root[data-theme="dark"] .customers-page .customers-pagination button,
+:root[data-theme="dark"] .customers-page .customers-modal-header button {
+  border-color: var(--theme-border);
+  color: var(--theme-text);
+  background: var(--theme-surface);
+}
+
+:root[data-theme="dark"] .customers-page .customers-table tbody tr:hover,
+:root[data-theme="dark"] .customers-page .customers-view-button:hover,
+:root[data-theme="dark"] .customers-page .customers-refresh:hover,
+:root[data-theme="dark"] .customers-page .customers-modal-header button:hover {
+  color: var(--theme-text);
+  background: #293a2b;
+}
+
+:root[data-theme="dark"] .customers-page .customers-search button:hover,
+:root[data-theme="dark"] .customers-page .customers-save-button:hover {
+  background: #416647;
+}
+
+:root[data-theme="dark"] .customers-page .customers-notice {
+  color: #d8e8dc;
+  background: #263c2c;
+  border: 1px solid #3b5942;
+}
+
+:root[data-theme="dark"] .customers-page .customers-alert {
+  color: #ffd0d0;
+  background: #3a2526;
+  border-color: #704344;
+}
+
+:root[data-theme="dark"] .customers-page .customer-confirm-cancel {
+  border-color: var(--theme-border);
+  color: var(--theme-text);
+  background: var(--theme-surface);
+}
+
+:root[data-theme="dark"] .customers-page .customer-confirm-danger {
+  background: #8f3c38;
+}
+
+:root[data-theme="dark"] .customers-page .customer-confirm-success {
+  background: #416647;
 }
