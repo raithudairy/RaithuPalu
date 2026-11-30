@@ -5,7 +5,6 @@ import {
   ClipboardList,
   Droplets,
   HeartHandshake,
-  Leaf,
   Menu,
   Milk,
   ShieldCheck,
@@ -37,6 +36,7 @@ import Payments from './pages/admin/Payments'
 import AdminLayout from './layouts/AdminLayout'
 import { CustomerLayout, CustomerPage } from './pages/customer/CustomerPortal'
 import CustomerProfile from './pages/customer/CustomerProfile'
+import heroImage from './assets/raithu-hero.png'
 
 import './App.css'
 import './Auth.css'
@@ -203,59 +203,12 @@ function LandingPage() {
             </div>
 
             <div className="hero-visual">
-              <div className="visual-glow" />
-              <div className="hero-image-card">
-                <div className="hero-image-top">
-                  <span className="fresh-tag">
-                    <Leaf size={14} /> FARM FRESH
-                  </span>
-                  <span className="fresh-dot" />
-                </div>
-
-                <div className="milk-illustration">
-                  <div className="sun-circle" />
-                  <div className="milk-can">
-                    <div className="milk-can-lid" />
-                    <div className="milk-can-neck" />
-                    <div className="milk-can-body">
-                      <Milk size={57} strokeWidth={1.4} />
-                      <span>FRESH</span>
-                    </div>
-                  </div>
-                  <div className="grass grass-left" />
-                  <div className="grass grass-right" />
-                </div>
-
-                <div className="visual-caption">
-                  <div>
-                    <span className="caption-label">OUR PROMISE</span>
-                    <h3>Quality you can trust.</h3>
-                  </div>
-                  <span className="caption-icon">
-                    <HeartHandshake size={24} />
-                  </span>
-                </div>
-              </div>
-
-              <div className="floating-card floating-card-top">
-                <span className="floating-icon">
-                  <Droplets size={19} />
-                </span>
-                <div>
-                  <strong>Daily milk records</strong>
-                  <small>Simple and organized</small>
-                </div>
-              </div>
-
-              <div className="floating-card floating-card-bottom">
-                <span className="floating-icon green-icon">
-                  <Wallet size={19} />
-                </span>
-                <div>
-                  <strong>Clear monthly bills</strong>
-                  <small>Know what you pay</small>
-                </div>
-              </div>
+              <img
+                className="hero-photo"
+                src={heroImage}
+                alt="Water buffaloes grazing in a green Indian dairy pasture beside a village pond."
+                fetchPriority="high"
+              />
             </div>
           </div>
         </section>

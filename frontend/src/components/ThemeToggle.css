@@ -31,3 +31,95 @@
     font-size: 11px;
   }
 }
+
+body:has(.admin-layout) .global-theme-toggle {
+  top: 9px;
+  right: 76px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+body:has(.admin-layout) .global-theme-toggle:hover {
+  border-color: var(--color-sage);
+  background: var(--color-leaf);
+}
+
+:root[data-theme="dark"] body:has(.admin-layout) .global-theme-toggle:hover,
+body[data-theme="dark"]:has(.admin-layout) .global-theme-toggle:hover {
+  color: var(--theme-text);
+  background: #293a2b;
+}
+
+body:has(.admin-layout) .global-theme-toggle:focus-visible {
+  outline: 3px solid var(--color-sage);
+  outline-offset: 2px;
+}
+
+body:has(.admin-dashboard-page) .admin-dashboard-page .admin-topbar {
+  padding-right: 220px;
+}
+
+@media (max-width: 700px) {
+  body:has(.admin-layout) .global-theme-toggle {
+    top: 12px;
+    right: 72px;
+    width: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  body:has(.admin-layout) .global-theme-toggle span {
+    display: none;
+  }
+
+  body:has(.admin-dashboard-page) .admin-dashboard-page .admin-topbar {
+    padding-right: 16px;
+  }
+}
+
+body:has(.customer-layout) .global-theme-toggle {
+  top: 9px;
+  right: 76px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+body:has(.customer-layout) .global-theme-toggle:hover {
+  border-color: var(--color-sage);
+  background: var(--color-leaf);
+}
+
+:root[data-theme="dark"] body:has(.customer-layout) .global-theme-toggle:hover,
+body[data-theme="dark"]:has(.customer-layout) .global-theme-toggle:hover {
+  color: var(--theme-text);
+  background: #293a2b;
+}
+
+body:has(.customer-layout) .global-theme-toggle:focus-visible {
+  outline: 3px solid var(--color-sage);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  body:has(.customer-layout) .global-theme-toggle {
+    top: 12px;
+    right: 72px;
+    width: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  body:has(.customer-layout) .global-theme-toggle span {
+    display: none;
+  }
+}

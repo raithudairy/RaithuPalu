@@ -212,3 +212,70 @@ body[data-theme="dark"] .customer-notification-toolbar {
   font-size: 11px;
   line-height: 1.4;
 }
+
+.admin-layout .admin-notification-toolbar {
+  gap: 12px;
+  border-color: var(--theme-border);
+  background: var(--theme-surface);
+}
+
+.admin-layout .notification-bell-root {
+  --notification-border: var(--theme-border);
+  --notification-text: var(--theme-text);
+  --notification-surface: var(--theme-surface);
+  --notification-muted: var(--theme-muted);
+  --notification-hover: var(--color-leaf);
+  --notification-unread: #f3f8f3;
+}
+
+.admin-layout .notification-bell-button {
+  border-color: var(--theme-border);
+  border-radius: var(--radius-md);
+  color: var(--theme-text);
+  background: var(--theme-surface);
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+}
+
+.admin-layout .notification-bell-button:hover {
+  border-color: var(--color-sage);
+  color: var(--color-forest);
+  background: var(--color-leaf);
+}
+
+.admin-layout .notification-bell-button:focus-visible,
+.admin-layout .notification-panel-actions button:focus-visible,
+.admin-layout .notification-delete:focus-visible,
+.admin-layout .notification-push-controls button:focus-visible,
+.admin-layout .notification-item-content:focus-visible {
+  outline: 3px solid var(--color-sage);
+  outline-offset: 2px;
+}
+
+:root[data-theme="dark"] .admin-layout .admin-notification-toolbar,
+body[data-theme="dark"] .admin-layout .admin-notification-toolbar {
+  border-color: var(--theme-border);
+  background: var(--theme-surface);
+}
+
+:root[data-theme="dark"] .admin-layout .notification-bell-root,
+body[data-theme="dark"] .admin-layout .notification-bell-root {
+  --notification-hover: #293a2b;
+  --notification-unread: #213429;
+}
+
+:root[data-theme="dark"] .admin-layout .notification-bell-button,
+body[data-theme="dark"] .admin-layout .notification-bell-button,
+:root[data-theme="dark"] .admin-layout .notification-panel,
+body[data-theme="dark"] .admin-layout .notification-panel {
+  --notification-border: var(--theme-border);
+  --notification-text: var(--theme-text);
+  --notification-surface: var(--theme-surface);
+  --notification-muted: var(--theme-muted);
+}
+
+:root[data-theme="dark"] .admin-layout .notification-bell-button:hover,
+body[data-theme="dark"] .admin-layout .notification-bell-button:hover {
+  border-color: var(--color-sage);
+  color: var(--theme-text);
+  background: #293a2b;
+}

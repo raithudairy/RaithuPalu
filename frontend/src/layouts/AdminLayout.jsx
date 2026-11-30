@@ -13,7 +13,6 @@ import {
 } from 'lucide-react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/useAuth.js'
-import '../pages/AdminDashboard.css'
 import './AdminLayout.css'
 import NotificationBell from '../components/NotificationBell'
 

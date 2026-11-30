@@ -830,7 +830,7 @@
 
 .milk-quantity-cell,
 .milk-amount-cell {
-  color: #26372c !important;
+  color: #26372c;
   font-weight: 750;
 }
 
@@ -874,7 +874,7 @@
 .milk-table-state {
   height: 150px;
   text-align: center !important;
-  color: #839087 !important;
+  color: #839087;
 }
 
 .milk-empty-state {
@@ -1238,6 +1238,542 @@
   .milk-history-values {
     grid-template-columns: 1fr;
   }
+}
+
+/* Natural dairy theme surfaces and text */
+.milk-entries-page {
+  color: var(--theme-text);
+  background: var(--theme-page);
+}
+
+.milk-page-header {
+  color: var(--theme-text);
+  background: var(--theme-surface);
+  border-color: var(--theme-border);
+}
+
+.milk-page-header h1,
+.milk-directory-heading h2,
+.milk-panel-heading h2,
+.milk-profile-info h2,
+.milk-stat-card h3,
+.milk-dialog-header h2 {
+  color: var(--color-forest);
+}
+
+.milk-page-eyebrow,
+.milk-profile-label,
+.milk-back-button {
+  color: var(--color-forest);
+}
+
+.milk-page-header p,
+.milk-directory-heading p,
+.milk-panel-heading p,
+.milk-profile-info p,
+.milk-schedule-info span,
+.milk-stat-card p,
+.milk-stat-card h3 span,
+.milk-field small,
+.milk-directory-mobile,
+.milk-customer-schedule span,
+.milk-directory-state,
+.milk-directory-state span,
+.milk-empty-state,
+.milk-empty-state span,
+.milk-pagination,
+.milk-dialog-header p,
+.milk-history-record-heading span,
+.milk-history-meta,
+.milk-history-values span,
+.milk-history-reason span {
+  color: var(--theme-muted);
+}
+
+.milk-customer-directory,
+.milk-customer-card,
+.milk-profile-summary,
+.milk-stat-card,
+.milk-panel,
+.milk-dialog,
+.milk-history-record {
+  border-color: var(--card-border);
+  color: var(--theme-text);
+  background: var(--card-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.milk-create-panel {
+  border-top-color: var(--color-sage);
+}
+
+.milk-directory-count,
+.milk-customer-avatar,
+.milk-profile-avatar,
+.milk-stat-icon,
+.milk-reset-button {
+  color: var(--color-forest);
+  background: var(--color-leaf);
+}
+
+.milk-directory-name,
+.milk-schedule-info strong,
+.milk-directory-state strong,
+.milk-empty-state strong,
+.milk-field > span,
+.milk-history-record-heading strong,
+.milk-history-values p,
+.milk-history-reason p {
+  color: var(--theme-text);
+}
+
+.milk-directory-search,
+.milk-status-filter,
+.milk-filter-field,
+.milk-field input,
+.milk-field select,
+.milk-field textarea,
+.milk-page-button,
+.milk-icon-button {
+  border-color: var(--control-border);
+  color: var(--theme-text);
+  background: var(--control-surface);
+}
+
+.milk-directory-search input,
+.milk-filter-field input,
+.milk-field input,
+.milk-field select,
+.milk-field textarea,
+.milk-status-filter {
+  color: var(--theme-text);
+  background: var(--control-surface);
+}
+
+.milk-directory-search input::placeholder,
+.milk-filter-field input::placeholder,
+.milk-field input::placeholder,
+.milk-field textarea::placeholder {
+  color: var(--theme-muted);
+  opacity: 1;
+}
+
+.milk-status-filter option,
+.milk-field select option {
+  color: var(--theme-text);
+  background: var(--control-surface);
+}
+
+.milk-directory-search:focus-within,
+.milk-status-filter:focus,
+.milk-filter-field:focus-within,
+.milk-field input:focus,
+.milk-field select:focus,
+.milk-field textarea:focus {
+  border-color: var(--color-sage);
+  outline-color: var(--color-sage);
+}
+
+.milk-primary-button {
+  background: var(--color-forest);
+}
+
+.milk-primary-button:hover {
+  background: var(--color-forest-deep);
+}
+
+.milk-secondary-button {
+  border-color: var(--theme-border);
+  color: var(--color-forest);
+  background: var(--theme-surface);
+}
+
+.milk-secondary-button:hover,
+.milk-icon-button:hover,
+.milk-directory-search button:hover,
+.milk-page-button:hover:not(:disabled) {
+  border-color: var(--color-sage);
+  color: var(--color-forest);
+  background: var(--color-leaf);
+}
+
+.milk-danger-button {
+  background: var(--color-danger);
+}
+
+.milk-danger-button:hover {
+  background: #8f2d28;
+}
+
+.milk-customer-status.active,
+.milk-alert-success {
+  border-color: var(--color-leaf);
+  color: var(--color-success);
+  background: var(--color-leaf);
+}
+
+.milk-customer-status.inactive {
+  color: var(--theme-muted);
+  background: var(--color-earth);
+}
+
+.milk-customer-schedule,
+.milk-schedule-info {
+  border-color: var(--theme-border);
+}
+
+.milk-customer-schedule svg,
+.milk-schedule-info strong,
+.milk-view-customer {
+  color: var(--color-forest);
+}
+
+.milk-stat-card.morning .milk-stat-icon {
+  color: var(--color-warning);
+  background: #f5eddd;
+}
+
+.milk-stat-card.evening .milk-stat-icon,
+.milk-stat-card.total .milk-stat-icon {
+  color: var(--color-forest);
+  background: var(--color-leaf);
+}
+
+.milk-stat-card.customers .milk-stat-icon {
+  color: var(--color-forest);
+  background: var(--color-earth);
+}
+
+.milk-field input:disabled {
+  border-color: var(--theme-border);
+  color: var(--theme-muted);
+  background: var(--theme-page);
+}
+
+.milk-filter-bar {
+  border-color: var(--theme-border);
+  color: var(--theme-text);
+  background: var(--theme-page);
+}
+
+.milk-table th {
+  border-color: var(--table-row-border);
+  color: var(--theme-muted);
+  background: var(--table-header-surface);
+}
+
+.milk-table td {
+  border-color: var(--table-row-border);
+  color: var(--theme-text);
+}
+
+.milk-table tbody tr:hover {
+  background: var(--color-leaf);
+}
+
+.milk-quantity-cell,
+.milk-amount-cell {
+  color: var(--theme-text);
+}
+
+.milk-session-badge.session-morning {
+  color: #8a5a12;
+  background: #f5eddd;
+}
+
+.milk-session-badge.session-evening {
+  color: var(--color-forest);
+  background: var(--color-leaf);
+}
+
+.milk-action-button.edit,
+.milk-action-button.history {
+  border-color: var(--theme-border);
+  color: var(--color-forest);
+  background: var(--color-leaf);
+}
+
+.milk-action-button.delete {
+  border-color: #e9c9c3;
+  color: var(--color-danger);
+  background: #fff3f1;
+}
+
+.milk-pagination {
+  border-color: var(--theme-border);
+}
+
+.milk-dialog-header,
+.milk-panel-heading {
+  border-color: var(--theme-border);
+}
+
+.milk-history-values > div {
+  background: var(--theme-page);
+}
+
+.milk-history-reason {
+  border-color: var(--theme-border);
+}
+
+.milk-delete-warning {
+  border-color: #ead9b9;
+  color: var(--color-warning);
+  background: #f5eddd;
+}
+
+.milk-delete-warning p {
+  color: var(--color-charcoal);
+}
+
+.milk-inline-error,
+.milk-alert-error,
+.milk-field-error {
+  color: var(--color-danger);
+}
+
+.milk-alert-error {
+  border-color: #e9c9c3;
+  background: #fff3f1;
+}
+
+.milk-entries-page button:focus-visible,
+.milk-entries-page input:focus-visible,
+.milk-entries-page select:focus-visible,
+.milk-entries-page textarea:focus-visible {
+  outline: 3px solid var(--color-sage);
+  outline-offset: 2px;
+}
+
+:root[data-theme="dark"] .milk-entries-page {
+  color: var(--theme-text);
+  background: var(--theme-page);
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-page-header,
+:root[data-theme="dark"] .milk-entries-page .milk-customer-directory,
+:root[data-theme="dark"] .milk-entries-page .milk-customer-card,
+:root[data-theme="dark"] .milk-entries-page .milk-profile-summary,
+:root[data-theme="dark"] .milk-entries-page .milk-stat-card,
+:root[data-theme="dark"] .milk-entries-page .milk-panel,
+:root[data-theme="dark"] .milk-entries-page .milk-dialog,
+:root[data-theme="dark"] .milk-entries-page .milk-history-record {
+  border-color: var(--card-border);
+  color: var(--theme-text);
+  background: var(--card-surface);
+  box-shadow: none;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-page-header h1,
+:root[data-theme="dark"] .milk-entries-page .milk-directory-heading h2,
+:root[data-theme="dark"] .milk-entries-page .milk-panel-heading h2,
+:root[data-theme="dark"] .milk-entries-page .milk-profile-info h2,
+:root[data-theme="dark"] .milk-entries-page .milk-stat-card h3,
+:root[data-theme="dark"] .milk-entries-page .milk-dialog-header h2,
+:root[data-theme="dark"] .milk-entries-page .milk-directory-name,
+:root[data-theme="dark"] .milk-entries-page .milk-schedule-info strong,
+:root[data-theme="dark"] .milk-entries-page .milk-directory-state strong,
+:root[data-theme="dark"] .milk-entries-page .milk-empty-state strong,
+:root[data-theme="dark"] .milk-entries-page .milk-field > span,
+:root[data-theme="dark"] .milk-entries-page .milk-history-record-heading strong,
+:root[data-theme="dark"] .milk-entries-page .milk-history-values p,
+:root[data-theme="dark"] .milk-entries-page .milk-history-reason p {
+  color: var(--theme-text);
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-page-header p,
+:root[data-theme="dark"] .milk-entries-page .milk-directory-heading p,
+:root[data-theme="dark"] .milk-entries-page .milk-panel-heading p,
+:root[data-theme="dark"] .milk-entries-page .milk-profile-info p,
+:root[data-theme="dark"] .milk-entries-page .milk-schedule-info span,
+:root[data-theme="dark"] .milk-entries-page .milk-stat-card p,
+:root[data-theme="dark"] .milk-entries-page .milk-stat-card h3 span,
+:root[data-theme="dark"] .milk-entries-page .milk-field small,
+:root[data-theme="dark"] .milk-entries-page .milk-directory-mobile,
+:root[data-theme="dark"] .milk-entries-page .milk-customer-schedule span,
+:root[data-theme="dark"] .milk-entries-page .milk-directory-state,
+:root[data-theme="dark"] .milk-entries-page .milk-directory-state span,
+:root[data-theme="dark"] .milk-entries-page .milk-empty-state,
+:root[data-theme="dark"] .milk-entries-page .milk-empty-state span,
+:root[data-theme="dark"] .milk-entries-page .milk-pagination,
+:root[data-theme="dark"] .milk-entries-page .milk-dialog-header p,
+:root[data-theme="dark"] .milk-entries-page .milk-history-record-heading span,
+:root[data-theme="dark"] .milk-entries-page .milk-history-meta,
+:root[data-theme="dark"] .milk-entries-page .milk-history-values span,
+:root[data-theme="dark"] .milk-entries-page .milk-history-reason span {
+  color: var(--theme-muted);
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-customer-avatar,
+:root[data-theme="dark"] .milk-entries-page .milk-profile-avatar,
+:root[data-theme="dark"] .milk-entries-page .milk-directory-count,
+:root[data-theme="dark"] .milk-entries-page .milk-stat-icon,
+:root[data-theme="dark"] .milk-entries-page .milk-reset-button,
+:root[data-theme="dark"] .milk-entries-page .milk-action-button.edit,
+:root[data-theme="dark"] .milk-entries-page .milk-action-button.history {
+  border-color: var(--theme-border);
+  color: #c7dfc2;
+  background: #293a2b;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-stat-card.morning .milk-stat-icon {
+  color: #e8c987;
+  background: #403624;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-stat-card.customers .milk-stat-icon {
+  color: #c7dfc2;
+  background: #293a2b;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-customer-status.active {
+  color: #c7dfc2;
+  background: #293a2b;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-customer-status.inactive {
+  color: var(--theme-muted);
+  background: #303630;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-customer-schedule svg,
+:root[data-theme="dark"] .milk-entries-page .milk-view-customer,
+:root[data-theme="dark"] .milk-entries-page .milk-directory-search button {
+  color: #c7dfc2;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-directory-search,
+:root[data-theme="dark"] .milk-entries-page .milk-status-filter,
+:root[data-theme="dark"] .milk-entries-page .milk-filter-bar,
+:root[data-theme="dark"] .milk-entries-page .milk-filter-field,
+:root[data-theme="dark"] .milk-entries-page .milk-field input,
+:root[data-theme="dark"] .milk-entries-page .milk-field select,
+:root[data-theme="dark"] .milk-entries-page .milk-field textarea,
+:root[data-theme="dark"] .milk-entries-page .milk-page-button,
+:root[data-theme="dark"] .milk-entries-page .milk-icon-button {
+  border-color: var(--control-border);
+  color: var(--theme-text);
+  background: var(--control-surface);
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-field input:disabled {
+  color: var(--theme-muted);
+  background: var(--theme-page);
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-table th {
+  color: var(--theme-muted);
+  background: var(--table-header-surface);
+  border-color: var(--table-row-border);
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-table td,
+:root[data-theme="dark"] .milk-entries-page .milk-quantity-cell,
+:root[data-theme="dark"] .milk-entries-page .milk-amount-cell {
+  color: var(--theme-text);
+  border-color: var(--table-row-border);
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-table tbody tr:hover,
+:root[data-theme="dark"] .milk-entries-page .milk-customer-card:hover,
+:root[data-theme="dark"] .milk-entries-page .milk-page-button:hover:not(:disabled),
+:root[data-theme="dark"] .milk-entries-page .milk-icon-button:hover,
+:root[data-theme="dark"] .milk-entries-page .milk-secondary-button:hover,
+:root[data-theme="dark"] .milk-entries-page .milk-reset-button:hover {
+  border-color: var(--color-sage);
+  color: var(--theme-text);
+  background: #293a2b;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-session-badge.session-morning {
+  color: #e8c987;
+  background: #403624;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-session-badge.session-evening {
+  color: #c7dfc2;
+  background: #293a2b;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-action-button.delete {
+  border-color: #653b3b;
+  color: #ffd0d0;
+  background: #3a2526;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-action-button.delete:hover {
+  background: #4a2d2e;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-primary-button {
+  background: #416647;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-primary-button:hover {
+  background: #507a56;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-secondary-button {
+  border-color: var(--theme-border);
+  color: var(--theme-text);
+  background: var(--theme-surface);
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-danger-button {
+  background: #8f3c38;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-alert-success {
+  border-color: #3b5942;
+  color: #d8e8dc;
+  background: #263c2c;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-alert-error,
+:root[data-theme="dark"] .milk-entries-page .milk-inline-error,
+:root[data-theme="dark"] .milk-entries-page .milk-field-error {
+  border-color: #704344;
+  color: #ffd0d0;
+  background: #3a2526;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-history-values > div {
+  background: var(--theme-page);
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-history-reason {
+  border-color: var(--theme-border);
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-delete-warning {
+  border-color: #665331;
+  color: #e8c987;
+  background: #403624;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-delete-warning p {
+  color: #e8c987;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-back-button {
+  color: #c7dfc2;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-create-panel {
+  border-top-color: var(--color-sage);
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-action-button.edit:hover,
+:root[data-theme="dark"] .milk-entries-page .milk-action-button.history:hover,
+:root[data-theme="dark"] .milk-entries-page .milk-directory-search button:hover {
+  border-color: var(--color-sage);
+  color: var(--theme-text);
+  background: #314532;
+}
+
+:root[data-theme="dark"] .milk-entries-page .milk-back-button:hover,
+:root[data-theme="dark"] .milk-entries-page .milk-inline-error button {
+  color: #d7e8d3;
 }
 /* RAITHU ADMIN MILK ENTRIES DARK THEME STEP 5B */
 :root[data-theme="dark"] .milk-entries-page,
