@@ -1,0 +1,177 @@
+.nav-logout {
+  padding: 10px 15px;
+  border: 1px solid #dce6dc;
+  border-radius: 8px;
+  color: #1e5a32;
+  background: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nav-logout:hover {
+  background: #f2f8f2;
+}
+
+.auth-error {
+  padding: 12px 13px;
+  border: 1px solid #f0c9c9;
+  border-radius: 8px;
+  color: #a52e2e;
+  background: #fff2f2;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.dashboard-placeholder {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 25px;
+  background: #f7faf6;
+}
+
+.dashboard-placeholder-card {
+  width: min(100%, 520px);
+  padding: 38px;
+  border: 1px solid #e5ebe5;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 20px 55px rgba(25, 60, 35, 0.08);
+}
+
+.dashboard-placeholder-card > .brand-icon {
+  margin-bottom: 25px;
+}
+
+.dashboard-placeholder-card h1 {
+  margin: 14px 0 10px;
+  color: #12351f;
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+
+.dashboard-placeholder-card > p {
+  color: #69766d;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.dashboard-user-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin: 25px 0;
+  padding: 18px;
+  border-radius: 10px;
+  background: #f4f8f3;
+}
+
+.dashboard-user-info span {
+  color: #78857b;
+  font-size: 12px;
+}
+
+.dashboard-user-info strong {
+  color: #174727;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .nav-logout {
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .dashboard-placeholder-card {
+    padding: 27px 21px;
+  }
+}
+/* STEP 5D AUTH AND LANDING DARK THEME */
+html[data-theme="dark"] .access-page,
+body[data-theme="dark"] .access-page,
+html[data-theme="dark"] .dashboard-placeholder,
+body[data-theme="dark"] .dashboard-placeholder {
+  background:
+    radial-gradient(circle at 10% 10%, #263b2a, transparent 35%),
+    var(--theme-page, #111a14);
+}
+html[data-theme="dark"] .access-card,
+body[data-theme="dark"] .access-card,
+html[data-theme="dark"] .dashboard-placeholder-card,
+body[data-theme="dark"] .dashboard-placeholder-card {
+  background: var(--theme-surface, #1a261e);
+  border-color: var(--theme-border, #34463a);
+  color: var(--theme-text, #e6eee8);
+}
+html[data-theme="dark"] .access-card h1,
+body[data-theme="dark"] .access-card h1,
+html[data-theme="dark"] .dashboard-placeholder-card h1,
+body[data-theme="dark"] .dashboard-placeholder-card h1 {
+  color: var(--theme-text, #e6eee8);
+}
+html[data-theme="dark"] .access-description,
+body[data-theme="dark"] .access-description,
+html[data-theme="dark"] .access-switch,
+body[data-theme="dark"] .access-switch,
+html[data-theme="dark"] .dashboard-placeholder-card > p,
+body[data-theme="dark"] .dashboard-placeholder-card > p {
+  color: var(--theme-muted, #aab9ae);
+}
+html[data-theme="dark"] .access-form label,
+body[data-theme="dark"] .access-form label {
+  color: #d2e0d5;
+}
+html[data-theme="dark"] .access-form input,
+body[data-theme="dark"] .access-form input {
+  color: var(--theme-text, #e6eee8);
+  background: #111a14;
+  border-color: var(--theme-border, #34463a);
+}
+html[data-theme="dark"] .access-form input::placeholder,
+body[data-theme="dark"] .access-form input::placeholder {
+  color: #829488;
+}
+html[data-theme="dark"] .access-form input:focus,
+body[data-theme="dark"] .access-form input:focus {
+  border-color: #6eae7b;
+  box-shadow: 0 0 0 3px rgba(110, 174, 123, 0.16);
+}
+html[data-theme="dark"] .access-switch a,
+body[data-theme="dark"] .access-switch a,
+html[data-theme="dark"] .back-home,
+body[data-theme="dark"] .back-home {
+  color: #9bd5a7;
+}
+html[data-theme="dark"] .nav-logout,
+body[data-theme="dark"] .nav-logout {
+  color: #d3e2d6;
+  background: #202e24;
+  border-color: var(--theme-border, #34463a);
+}
+html[data-theme="dark"] .auth-error,
+body[data-theme="dark"] .auth-error {
+  color: #ffb4ad;
+  background: #3a211f;
+  border-color: #70403b;
+}
+html[data-theme="dark"] .dashboard-user-info,
+body[data-theme="dark"] .dashboard-user-info {
+  background: #202e24;
+}
+html[data-theme="dark"] .dashboard-user-info span,
+body[data-theme="dark"] .dashboard-user-info span {
+  color: #aab9ae;
+}
+html[data-theme="dark"] .dashboard-user-info strong,
+body[data-theme="dark"] .dashboard-user-info strong {
+  color: #d9e9dc;
+}
+html[data-theme="dark"] .not-found h1,
+body[data-theme="dark"] .not-found h1 {
+  color: var(--theme-text, #e6eee8);
+}
+html[data-theme="dark"] .not-found p,
+body[data-theme="dark"] .not-found p {
+  color: var(--theme-muted, #aab9ae);
+}

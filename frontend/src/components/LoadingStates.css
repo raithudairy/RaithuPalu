@@ -1,0 +1,58 @@
+.rp-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  vertical-align: middle;
+  color: var(--text-primary, currentColor);
+}
+
+.rp-spinner-circle {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: rp-spin 0.75s linear infinite;
+}
+
+.rp-spinner-sm .rp-spinner-circle { width: 0.85rem; height: 0.85rem; }
+.rp-spinner-lg .rp-spinner-circle { width: 1.65rem; height: 1.65rem; border-width: 3px; }
+.rp-spinner-label { font-size: 0.875rem; }
+
+.rp-skeleton {
+  display: block;
+  max-width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base, #e8edf0) 25%,
+    var(--skeleton-highlight, #f5f7f8) 50%,
+    var(--skeleton-base, #e8edf0) 75%
+  );
+  background-size: 200% 100%;
+  animation: rp-shimmer 1.35s ease-in-out infinite;
+}
+
+.rp-skeleton-text,
+.rp-skeleton-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.rp-skeleton-card {
+  padding: 1rem;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 0.85rem;
+  background: var(--surface, #fff);
+}
+
+@keyframes rp-spin { to { transform: rotate(360deg); } }
+@keyframes rp-shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-spinner-circle,
+  .rp-skeleton { animation: none; }
+}

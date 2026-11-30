@@ -1,0 +1,1325 @@
+
+.milk-entries-page {
+  width: 100%;
+  min-width: 0;
+  padding: 0 36px 36px;
+  box-sizing: border-box;
+  color: #17251e;
+}
+
+/* Page header */
+.milk-page-header {
+  min-height: 177px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 0 -36px 28px;
+  padding: 28px 36px;
+  box-sizing: border-box;
+  background: #fff;
+  border-bottom: 1px solid #e8eee9;
+}
+
+.milk-page-eyebrow {
+  margin-bottom: 7px;
+  color: #278451;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.milk-page-header h1 {
+  margin: 0;
+  color: #17251e;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.milk-page-header p {
+  margin: 7px 0 0;
+  color: #77847c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Buttons */
+.milk-primary-button,
+.milk-secondary-button,
+.milk-danger-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.milk-primary-button {
+  background: #217a49;
+  color: #fff;
+}
+
+.milk-primary-button:hover {
+  background: #17643a;
+}
+
+.milk-secondary-button {
+  border-color: #dce5df;
+  background: #fff;
+  color: #425248;
+}
+
+.milk-secondary-button:hover {
+  background: #f5f8f6;
+}
+
+.milk-danger-button {
+  background: #c83e3e;
+  color: #fff;
+}
+
+.milk-danger-button:hover {
+  background: #a92d2d;
+}
+
+.milk-primary-button:disabled,
+.milk-secondary-button:disabled,
+.milk-danger-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.milk-icon-button {
+  display: inline-grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid #e1e9e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #526258;
+  cursor: pointer;
+}
+
+.milk-icon-button:hover {
+  border-color: #b9d8c3;
+  background: #f5faf6;
+  color: #217a49;
+}
+
+.milk-icon-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Customer directory */
+.milk-customer-directory {
+  padding: 23px;
+  border: 1px solid #e8eee9;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(25, 55, 37, 0.035);
+}
+
+.milk-directory-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.milk-directory-heading h2,
+.milk-panel-heading h2 {
+  margin: 0;
+  color: #1b2a21;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.milk-directory-heading p,
+.milk-panel-heading p {
+  margin: 7px 0 0;
+  color: #77847c;
+  font-size: 12px;
+}
+
+.milk-directory-count {
+  display: flex;
+  min-width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border-radius: 9px;
+  background: #edf7f0;
+  color: #217a49;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.milk-directory-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.milk-directory-search {
+  display: flex;
+  min-width: 0;
+  min-height: 45px;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  border: 1px solid #dfe8e1;
+  border-radius: 8px;
+  background: #fff;
+  color: #89958d;
+}
+
+.milk-directory-search:focus-within {
+  border-color: #278451;
+  box-shadow: 0 0 0 3px rgba(39, 132, 81, 0.09);
+}
+
+.milk-directory-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #34443a;
+  font: inherit;
+  font-size: 13px;
+}
+
+.milk-directory-search input::placeholder {
+  color: #9aa59e;
+}
+
+.milk-directory-search button {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #89958d;
+  cursor: pointer;
+}
+
+.milk-directory-search button:hover {
+  background: #f0f4f1;
+}
+
+.milk-status-filter {
+  min-width: 155px;
+  padding: 0 12px;
+  border: 1px solid #dfe8e1;
+  border-radius: 8px;
+  outline: 0;
+  background: #fff;
+  color: #435449;
+  font: inherit;
+  font-size: 12px;
+}
+
+.milk-status-filter:focus {
+  border-color: #278451;
+}
+
+.milk-customer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.milk-customer-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 17px;
+  border: 1px solid #e6ede8;
+  border-radius: 11px;
+  background: #fff;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.milk-customer-card:hover {
+  transform: translateY(-2px);
+  border-color: #a9cfb5;
+  box-shadow: 0 7px 20px rgba(32, 91, 53, 0.08);
+}
+
+.milk-customer-card:focus-visible {
+  outline: 3px solid rgba(39, 132, 81, 0.2);
+  outline-offset: 2px;
+}
+
+.milk-customer-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.milk-customer-avatar,
+.milk-profile-avatar {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e7f2e9;
+  color: #247546;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.milk-customer-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.milk-customer-status.active {
+  background: #e8f6eb;
+  color: #218047;
+}
+
+.milk-customer-status.inactive {
+  background: #f1f2f1;
+  color: #778078;
+}
+
+.milk-directory-name {
+  overflow: hidden;
+  color: #26372c;
+  font-size: 14px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.milk-directory-mobile {
+  margin-top: 5px;
+  color: #78857d;
+  font-size: 12px;
+}
+
+.milk-customer-schedule {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 15px;
+  padding: 11px 0;
+  border-top: 1px solid #edf1ee;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.milk-customer-schedule span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #68766d;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.milk-customer-schedule svg {
+  flex: 0 0 auto;
+  color: #278451;
+}
+
+.milk-view-customer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 13px;
+  color: #247546;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.milk-directory-state {
+  display: flex;
+  min-height: 190px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 9px;
+  color: #94a098;
+  font-size: 12px;
+}
+
+.milk-directory-state strong {
+  color: #536258;
+  font-size: 14px;
+}
+
+.milk-directory-state span {
+  color: #89958d;
+  font-size: 12px;
+}
+
+/* Customer profile */
+.milk-profile-page-header {
+  min-height: 177px;
+}
+
+.milk-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 17px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #287449;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.milk-back-button:hover {
+  color: #145c34;
+}
+
+.milk-profile-page-header p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inline-status {
+  margin-left: 2px;
+}
+
+.milk-profile-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 20px;
+  padding: 21px 23px;
+  border: 1px solid #e8eee9;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(25, 55, 37, 0.035);
+}
+
+.milk-profile-info {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 14px;
+}
+
+.milk-profile-avatar {
+  width: 54px;
+  height: 54px;
+  flex-basis: 54px;
+  font-size: 21px;
+}
+
+.milk-profile-label {
+  color: #278451;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.milk-profile-info h2 {
+  margin: 4px 0;
+  color: #203127;
+  font-size: 17px;
+}
+
+.milk-profile-info p {
+  margin: 0;
+  color: #77847c;
+  font-size: 12px;
+}
+
+.milk-schedule-info {
+  display: flex;
+  gap: 30px;
+}
+
+.milk-schedule-info > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.milk-schedule-info span {
+  color: #839087;
+  font-size: 11px;
+}
+
+.milk-schedule-info strong {
+  color: #26372c;
+  font-size: 15px;
+}
+
+/* Stats */
+.milk-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.milk-stat-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid #e8eee9;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(25, 55, 37, 0.035);
+}
+
+.milk-stat-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  place-items: center;
+  border-radius: 11px;
+  background: #edf7f0;
+  color: #278451;
+}
+
+.milk-stat-card.morning .milk-stat-icon {
+  background: #fff6e8;
+  color: #c18427;
+}
+
+.milk-stat-card.evening .milk-stat-icon {
+  background: #edf2ff;
+  color: #5873bc;
+}
+
+.milk-stat-card.total .milk-stat-icon {
+  background: #eaf7ef;
+  color: #278451;
+}
+
+.milk-stat-card.customers .milk-stat-icon {
+  background: #f3efff;
+  color: #7959b3;
+}
+
+.milk-stat-card p {
+  margin: 0 0 5px;
+  color: #78857d;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.milk-stat-card h3 {
+  margin: 0;
+  color: #203127;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.milk-stat-card h3 span {
+  margin-left: 4px;
+  color: #839087;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* Panels and forms */
+.milk-panel {
+  width: 100%;
+  min-width: 0;
+  margin-bottom: 22px;
+  padding: 22px;
+  box-sizing: border-box;
+  border: 1px solid #e8eee9;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgba(25, 55, 37, 0.035);
+}
+
+.milk-create-panel {
+  border-top: 3px solid #278451;
+}
+
+.milk-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.milk-form-grid,
+.milk-dialog-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.milk-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.milk-field > span {
+  color: #39483e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.milk-field input,
+.milk-field select,
+.milk-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid #dce5df;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #26372c;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.milk-field input:disabled {
+  background: #f6f8f6;
+  color: #68766d;
+}
+
+.milk-field textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.milk-field input:focus,
+.milk-field select:focus,
+.milk-field textarea:focus {
+  border-color: #278451;
+  box-shadow: 0 0 0 3px rgba(39, 132, 81, 0.1);
+}
+
+.milk-field small {
+  color: #89948d;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.milk-form-actions,
+.milk-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.milk-reason-field {
+  margin-top: 17px;
+}
+
+.milk-inline-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  color: #b52f2f;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.milk-inline-error button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: #a52c2c;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Alerts */
+.milk-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border: 1px solid;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.milk-alert button {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.milk-alert-success {
+  border-color: #cce8d5;
+  background: #f0faf3;
+  color: #217442;
+}
+
+.milk-alert-error {
+  border-color: #f1cccc;
+  background: #fff5f5;
+  color: #a52c2c;
+}
+
+/* Filters and records table */
+.milk-list-heading {
+  margin-bottom: 17px;
+}
+
+.milk-filter-bar {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 13px;
+  border: 1px solid #edf1ee;
+  border-radius: 9px;
+  background: #fafcfb;
+}
+
+.milk-filter-field {
+  display: flex;
+  min-width: 150px;
+  min-height: 39px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border: 1px solid #e0e8e2;
+  border-radius: 7px;
+  background: #fff;
+  color: #829087;
+}
+
+.milk-filter-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #34443a;
+  font: inherit;
+  font-size: 12px;
+}
+
+.milk-reset-button {
+  min-height: 38px;
+  margin-left: auto;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 7px;
+  background: #edf5ef;
+  color: #287449;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.milk-reset-button:hover {
+  background: #e0eee4;
+}
+
+.milk-table-wrap {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.milk-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.milk-table th {
+  padding: 12px 13px;
+  border-bottom: 1px solid #e9efeb;
+  background: #f8faf8;
+  color: #78857d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.milk-table td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #edf1ee;
+  color: #526157;
+  font-size: 12px;
+}
+
+.milk-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.milk-table tbody tr:hover {
+  background: #fbfdfb;
+}
+
+.milk-session-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.session-morning {
+  background: #fff5e5;
+  color: #a96e15;
+}
+
+.session-evening {
+  background: #edf1ff;
+  color: #5269ad;
+}
+
+.milk-quantity-cell,
+.milk-amount-cell {
+  color: #26372c !important;
+  font-weight: 750;
+}
+
+.milk-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.milk-action-button {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.milk-action-button.edit {
+  border-color: #dce9e0;
+  background: #f2f8f3;
+  color: #287449;
+}
+
+.milk-action-button.edit:hover {
+  background: #e3f1e7;
+}
+
+.milk-action-button.delete {
+  border-color: #f0dddd;
+  background: #fff5f5;
+  color: #bd4545;
+}
+
+.milk-action-button.delete:hover {
+  background: #ffe8e8;
+}
+
+.milk-table-state {
+  height: 150px;
+  text-align: center !important;
+  color: #839087 !important;
+}
+
+.milk-empty-state {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 8px;
+  color: #93a098;
+}
+
+.milk-empty-state strong {
+  color: #536258;
+  font-size: 13px;
+}
+
+.milk-empty-state span {
+  font-size: 11px;
+}
+
+.milk-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #edf1ee;
+  color: #7d8981;
+  font-size: 12px;
+}
+
+.milk-pagination > div {
+  display: flex;
+  gap: 7px;
+}
+
+.milk-page-button {
+  display: grid;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border: 1px solid #dfe8e1;
+  border-radius: 7px;
+  background: #fff;
+  color: #435449;
+  cursor: pointer;
+}
+
+.milk-page-button:hover:not(:disabled) {
+  border-color: #a8cdb4;
+  background: #f3f8f4;
+}
+
+.milk-page-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+/* Edit and delete dialogs */
+.milk-dialog-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 20px;
+  background: rgba(15, 30, 21, 0.48);
+}
+
+.milk-dialog {
+  width: min(100%, 560px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 23px;
+  border: 1px solid #e6ece8;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+}
+
+.milk-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.milk-dialog-header h2 {
+  margin: 0;
+  color: #1d2c22;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.milk-dialog-header p {
+  margin: 6px 0 0;
+  color: #849087;
+  font-size: 12px;
+}
+
+.milk-delete-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid #f1dfc3;
+  border-radius: 8px;
+  background: #fff9ef;
+  color: #a46a1b;
+}
+
+.milk-delete-warning svg {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.milk-delete-warning p {
+  margin: 0;
+  color: #805a27;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Motion */
+.milk-spinning {
+  animation: milk-spin 1s linear infinite;
+}
+
+@keyframes milk-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .milk-customer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .milk-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .milk-entries-page {
+    padding: 0 16px 24px;
+  }
+
+  .milk-page-header {
+    min-height: auto;
+    margin: 0 -16px 20px;
+    padding: 24px 16px;
+    align-items: flex-start;
+  }
+
+  .milk-page-header h1 {
+    font-size: 24px;
+  }
+
+  .milk-page-header .milk-primary-button {
+    width: 100%;
+  }
+
+  .milk-customer-directory,
+  .milk-panel {
+    padding: 15px;
+  }
+
+  .milk-directory-filters {
+    flex-direction: column;
+  }
+
+  .milk-status-filter {
+    min-height: 42px;
+  }
+
+  .milk-customer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .milk-profile-summary {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .milk-schedule-info {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 15px;
+    border-top: 1px solid #edf1ee;
+  }
+
+  .milk-form-grid,
+  .milk-dialog-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .milk-filter-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .milk-filter-field {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .milk-reset-button {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .milk-dialog {
+    padding: 17px;
+  }
+}
+
+@media (max-width: 420px) {
+  .milk-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .milk-stat-card {
+    padding: 14px;
+  }
+
+  .milk-customer-schedule {
+    grid-template-columns: 1fr;
+  }
+
+  .milk-form-actions,
+  .milk-dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .milk-form-actions button,
+  .milk-dialog-actions button {
+    width: 100%;
+  }
+}
+/* Add Milk Entry modal */
+.milk-create-dialog {
+  width: min(100%, 620px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.milk-create-dialog .milk-dialog-header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #edf1ee;
+}
+
+.milk-create-dialog .milk-form-grid {
+  margin-top: 5px;
+}
+
+.milk-create-dialog .milk-dialog-actions {
+  padding-top: 17px;
+  border-top: 1px solid #edf1ee;
+}
+
+@media (max-width: 600px) {
+  .milk-create-dialog {
+    width: 100%;
+    max-height: calc(100vh - 24px);
+    padding: 17px;
+  }
+}
+/* Correction history */
+.milk-action-button.history {
+  border-color: #e5def4;
+  background: #f7f3ff;
+  color: #7959b3;
+}
+
+.milk-action-button.history:hover {
+  background: #eee7ff;
+}
+
+.milk-history-dialog {
+  width: min(100%, 650px);
+}
+
+.milk-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.milk-history-record {
+  padding: 16px;
+  border: 1px solid #e6ede8;
+  border-radius: 10px;
+  background: #fbfdfb;
+}
+
+.milk-history-record-heading,
+.milk-history-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.milk-history-record-heading strong {
+  color: #247546;
+  font-size: 13px;
+}
+
+.milk-history-record-heading span,
+.milk-history-meta {
+  color: #849087;
+  font-size: 11px;
+}
+
+.milk-history-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.milk-history-values > div {
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.milk-history-values span,
+.milk-history-reason span {
+  color: #77847c;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.milk-history-values p,
+.milk-history-reason p {
+  margin: 7px 0 0;
+  color: #34443a;
+  font-size: 12px;
+}
+
+.milk-history-reason {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e9efeb;
+}
+
+.milk-history-meta {
+  flex-wrap: wrap;
+  margin-top: 13px;
+}
+
+@media (max-width: 500px) {
+  .milk-history-values {
+    grid-template-columns: 1fr;
+  }
+}
+/* RAITHU ADMIN MILK ENTRIES DARK THEME STEP 5B */
+:root[data-theme="dark"] .milk-entries-page,
+body[data-theme="dark"] .milk-entries-page { color: #e5eee7; }
+:root[data-theme="dark"] .milk-panel,
+body[data-theme="dark"] .milk-panel,
+:root[data-theme="dark"] .milk-stat-card,
+body[data-theme="dark"] .milk-stat-card,
+:root[data-theme="dark"] .milk-customer-card,
+body[data-theme="dark"] .milk-customer-card,
+:root[data-theme="dark"] .milk-create-panel,
+body[data-theme="dark"] .milk-create-panel,
+:root[data-theme="dark"] .milk-dialog,
+body[data-theme="dark"] .milk-dialog,
+:root[data-theme="dark"] .milk-create-dialog,
+body[data-theme="dark"] .milk-create-dialog,
+:root[data-theme="dark"] .milk-history-dialog,
+body[data-theme="dark"] .milk-history-dialog {
+  color: #e5eee7; background: #19271d; border-color: #2d4032; box-shadow: none;
+}
+:root[data-theme="dark"] .milk-entries-page h1,
+body[data-theme="dark"] .milk-entries-page h1,
+:root[data-theme="dark"] .milk-entries-page h2,
+body[data-theme="dark"] .milk-entries-page h2,
+:root[data-theme="dark"] .milk-entries-page h3,
+body[data-theme="dark"] .milk-entries-page h3,
+:root[data-theme="dark"] .milk-profile-info,
+body[data-theme="dark"] .milk-profile-info { color: #e5eee7; }
+:root[data-theme="dark"] .milk-page-eyebrow,
+body[data-theme="dark"] .milk-page-eyebrow,
+:root[data-theme="dark"] .milk-profile-label,
+body[data-theme="dark"] .milk-profile-label,
+:root[data-theme="dark"] .milk-customer-schedule,
+body[data-theme="dark"] .milk-customer-schedule,
+:root[data-theme="dark"] .milk-history-meta,
+body[data-theme="dark"] .milk-history-meta { color: #a8b9ac; }
+:root[data-theme="dark"] .milk-table th,
+body[data-theme="dark"] .milk-table th { color: #b9c9bc; background: #223328; border-color: #34483a; }
+:root[data-theme="dark"] .milk-table td,
+body[data-theme="dark"] .milk-table td { color: #d7e3d9; border-color: #2d4032; }
+:root[data-theme="dark"] .milk-table-wrap,
+body[data-theme="dark"] .milk-table-wrap { border-color: #2d4032; }
+:root[data-theme="dark"] .milk-field input,
+body[data-theme="dark"] .milk-field input,
+:root[data-theme="dark"] .milk-field select,
+body[data-theme="dark"] .milk-field select,
+:root[data-theme="dark"] .milk-field textarea,
+body[data-theme="dark"] .milk-field textarea,
+:root[data-theme="dark"] .milk-directory-search,
+body[data-theme="dark"] .milk-directory-search,
+:root[data-theme="dark"] .milk-filter-field select,
+body[data-theme="dark"] .milk-filter-field select {
+  color: #e5eee7; background: #202f25; border-color: #405545;
+}
+:root[data-theme="dark"] .milk-dialog-header,
+body[data-theme="dark"] .milk-dialog-header,
+:root[data-theme="dark"] .milk-panel-heading,
+body[data-theme="dark"] .milk-panel-heading { border-color: #34483a; }
+:root[data-theme="dark"] .milk-empty-state,
+body[data-theme="dark"] .milk-empty-state,
+:root[data-theme="dark"] .milk-table-state,
+body[data-theme="dark"] .milk-table-state { color: #a8b9ac; }
+:root[data-theme="dark"] .milk-alert,
+body[data-theme="dark"] .milk-alert,
+:root[data-theme="dark"] .milk-inline-error,
+body[data-theme="dark"] .milk-inline-error { color: #ffd0d0; background: #3a2526; border-color: #704344; }
+:root[data-theme="dark"] .milk-secondary-button,
+body[data-theme="dark"] .milk-secondary-button,
+:root[data-theme="dark"] .milk-reset-button,
+body[data-theme="dark"] .milk-reset-button,
+:root[data-theme="dark"] .milk-back-button,
+body[data-theme="dark"] .milk-back-button { color: #d8e8dc; background: #24382a; border-color: #405545; }
+
+/* STEP 6A RESPONSIVE POLISH */
+@media (max-width: 700px) {
+  .milk-page, .milk-entries-page { min-width: 0; }
+  .milk-table-wrap, .milk-history-table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .milk-dialog, .milk-create-dialog, .milk-history-dialog { width: min(100%, 620px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+}
+@media (max-width: 420px) {
+  .milk-page, .milk-entries-page { padding-left: 11px; padding-right: 11px; }
+  .milk-page-header, .milk-header { align-items: stretch; flex-direction: column; }
+  .milk-header-actions, .milk-page-actions { width: 100%; }
+  .milk-header-actions button, .milk-page-actions button { flex: 1 1 100%; }
+}

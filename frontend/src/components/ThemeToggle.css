@@ -1,0 +1,33 @@
+.global-theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 150px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid var(--theme-toggle-border);
+  border-radius: 999px;
+  color: var(--theme-toggle-text);
+  background: var(--theme-toggle-bg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.global-theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 700px) {
+  .global-theme-toggle {
+    top: 12px;
+    right: 12px;
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+}

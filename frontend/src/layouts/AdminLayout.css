@@ -1,0 +1,38 @@
+
+.admin-shared-main {
+  min-height: 100vh;
+}
+
+.admin-shared-mobile-bar {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .admin-shared-mobile-bar {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #e7ece7;
+    background: white;
+  }
+
+  .admin-shared-mobile-bar strong {
+    color: #173d24;
+    font-size: 15px;
+    font-weight: 800;
+  }
+}
+
+/* RAITHU ADMIN LAYOUT DARK THEME STEP 5A */
+:root[data-theme="dark"] .admin-shared-mobile-bar,
+body[data-theme="dark"] .admin-shared-mobile-bar {
+  border-color: #29392d;
+  background: #17231a;
+}
+
+:root[data-theme="dark"] .admin-shared-mobile-bar strong,
+body[data-theme="dark"] .admin-shared-mobile-bar strong {
+  color: #e4eee6;
+}
