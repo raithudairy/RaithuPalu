@@ -1,33 +1,53 @@
-import nodemailer from "nodemailer";
 import User from "../models/User.js";
 
-let transporter;
+const BREVO_EMAIL_URL = "https://api.brevo.com/v3/smtp/email";
 
-const getTransporter = () => {
-  if (transporter) return transporter;
+const parseSender = (configuredFrom) => {
+  const value = configuredFrom.trim();
+  const match = /^(?:"([^"]+)"|([^<>]+))\s*<([^<>]+)>$/.exec(value);
 
-  const host = process.env.SMTP_HOST;
-  const port = Number(process.env.SMTP_PORT || 587);
-  const user = process.env.SMTP_USER;
-  const pass = process.env.SMTP_PASS;
-
-  if (!host || !user || !pass || !Number.isInteger(port) || port <= 0) {
-    return null;
+  if (match) {
+    const name = (match[1] || match[2]).trim();
+    const email = match[3].trim();
+    if (!name || !email) {
+      throw new Error("EMAIL_FROM must contain a sender name and email address.");
+    }
+    return { name, email };
   }
 
-  const secure = process.env.SMTP_SECURE === "true" || port === 465;
+  if (!value || value.includes("<") || value.includes(">") || /\s/.test(value)) {
+    throw new Error("EMAIL_FROM must be an email address or a sender name and email address.");
+  }
 
-  transporter = nodemailer.createTransport({
-    host,
-    port,
-    secure,
-    auth: { user, pass },
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 15000,
+  return { email: value };
+};
+
+const sendBrevoEmail = async (email) => {
+  const apiKey = process.env.BREVO_API_KEY;
+  const configuredFrom = process.env.EMAIL_FROM;
+  if (!apiKey || !configuredFrom) {
+    throw new Error("SMTP is not configured.");
+  }
+
+  const response = await fetch(BREVO_EMAIL_URL, {
+    method: "POST",
+    headers: {
+      accept: "application/json",
+      "api-key": apiKey,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify({
+      sender: parseSender(configuredFrom),
+      ...email,
+    }),
+    signal: AbortSignal.timeout(15000),
   });
 
-  return transporter;
+  if (!response.ok) {
+    throw new Error(`Brevo email request failed with status ${response.status}.`);
+  }
+
+  return response.json();
 };
 
 const escapeHtml = (value = "") =>
@@ -52,11 +72,8 @@ export const sendNotificationEmail = async (userId, notification) => {
     return { skipped: true };
   }
 
-  const mailer = getTransporter();
-  const from = process.env.EMAIL_FROM;
-
-  if (!mailer || !from) {
-    return { skipped: true, reason: "SMTP is not configured." };
+  if (!process.env.BREVO_API_KEY || !process.env.EMAIL_FROM) {
+    return { skipped: true, reason: "Brevo email service is not configured." };
   }
 
   try {
@@ -77,12 +94,11 @@ export const sendNotificationEmail = async (userId, notification) => {
     const safeTitle = escapeHtml(title);
     const safeMessage = escapeHtml(message).replace(/\n/g, "<br>");
 
-    const info = await mailer.sendMail({
-      from,
-      to: user.email,
+    const result = await sendBrevoEmail({
+      to: [{ email: user.email }],
       subject: `Raithu Palu: ${title}`,
-      text: `Hello ${user.fullName || "Customer"},\n\n${message}\n\nRaithu Palu`,
-      html: `
+      textContent: `Hello ${user.fullName || "Customer"},\n\n${message}\n\nRaithu Palu`,
+      htmlContent: `
         <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#203c27">
           <h2 style="margin:0 0 20px">Raithu Palu</h2>
           <p>Hello ${safeName},</p>
@@ -94,7 +110,7 @@ export const sendNotificationEmail = async (userId, notification) => {
       `,
     });
 
-    return { sent: true, messageId: info.messageId };
+    return { sent: true, messageId: result.messageId };
   } catch (error) {
     // Email is best-effort. Never throw into milk, billing, or payment operations.
     console.error("Notification email failed:", error.message);
@@ -104,16 +120,15 @@ export const sendNotificationEmail = async (userId, notification) => {
 
 
 export const sendEmailVerificationCode = async (email, code) => {
-  const mailer = getTransporter();
-  const from = process.env.EMAIL_FROM;
-  if (!mailer || !from) throw new Error("SMTP is not configured.");
+  if (!process.env.BREVO_API_KEY || !process.env.EMAIL_FROM) {
+    throw new Error("Brevo email service is not configured.");
+  }
 
   const safeCode = escapeHtml(code);
-  await mailer.sendMail({
-    from,
-    to: email,
+  await sendBrevoEmail({
+    to: [{ email }],
     subject: "Verify your Raithu Palu email address",
-    text: `Your Raithu Palu verification code is ${code}. It expires in 5 minutes. Do not share this code.`,
-    html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#203c27"><h2>Raithu Palu email verification</h2><p>Enter this six-digit code to verify your email address:</p><p style="font-size:30px;font-weight:700;letter-spacing:8px">${safeCode}</p><p>This code expires in 5 minutes. Do not share it with anyone.</p><p style="font-size:12px;color:#718078">If you did not request this code, ignore this email.</p></div>`,
+    textContent: `Your Raithu Palu verification code is ${code}. It expires in 5 minutes. Do not share this code.`,
+    htmlContent: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#203c27"><h2>Raithu Palu email verification</h2><p>Enter this six-digit code to verify your email address:</p><p style="font-size:30px;font-weight:700;letter-spacing:8px">${safeCode}</p><p>This code expires in 5 minutes. Do not share it with anyone.</p><p style="font-size:12px;color:#718078">If you did not request this code, ignore this email.</p></div>`,
   });
 };
