@@ -20,8 +20,14 @@ vi.mock("../models/MilkEntry.js", () => ({
   }
 }));
 
+vi.mock("../services/notificationService.js", () => ({
+  notifyCustomer: vi.fn().mockResolvedValue(null),
+  notifyAdmins: vi.fn().mockResolvedValue([]),
+}));
+
 import User from "../models/User.js";
 import MilkEntry from "../models/MilkEntry.js";
+import { notifyCustomer } from "../services/notificationService.js";
 import app from "../app.js";
 
 process.env.JWT_SECRET = "raithu-palu-test-secret-only";
@@ -84,7 +90,7 @@ describe("Raithu Palu API - Milk Entry Tests", () => {
     User.findById.mockReturnValue({
       select: vi.fn().mockResolvedValue(adminUser)
     });
-
+    notifyCustomer.mockResolvedValue(null);
     User.findOne.mockResolvedValue(customerUser);
   });
 

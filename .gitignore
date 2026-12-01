@@ -46,3 +46,6 @@ backend/src/scripts/createProductionAdmin.js
 
 # Temporary shell scripts
 *.sh
+
+# Firebase local cache
+.firebase/

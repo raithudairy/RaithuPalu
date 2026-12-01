@@ -60,6 +60,11 @@ vi.mock("../models/CustomerCreditTransaction.js", () => ({
   },
 }));
 
+vi.mock("../services/notificationService.js", () => ({
+  notifyCustomer: vi.fn().mockResolvedValue(null),
+  notifyAdmins: vi.fn().mockResolvedValue([]),
+}));
+
 import User from "../models/User.js";
 import MilkEntry from "../models/MilkEntry.js";
 import Bill from "../models/Bill.js";
@@ -67,6 +72,7 @@ import Payment from "../models/Payment.js";
 import BillAdjustment from "../models/BillAdjustment.js";
 import CustomerAccount from "../models/CustomerAccount.js";
 import CustomerCreditTransaction from "../models/CustomerCreditTransaction.js";
+import { notifyCustomer } from "../services/notificationService.js";
 import app from "../app.js";
 
 process.env.JWT_SECRET = "raithu-palu-test-secret-only";
@@ -166,6 +172,7 @@ describe("Raithu Palu - Billing and Payment Tests", () => {
     User.findById.mockReturnValue({
       select: vi.fn().mockResolvedValue(adminUser),
     });
+    notifyCustomer.mockResolvedValue(null);
   });
 
   afterEach(() => {
@@ -772,6 +779,10 @@ describe("Raithu Palu - Billing and Payment Tests", () => {
         queryResult(payment)
       );
 
+      Payment.findOne.mockReturnValue(
+  sortedQueryResult(payment)
+);
+
       Bill.findById = vi.fn().mockReturnValue(
         queryResult(bill)
       );
@@ -826,6 +837,10 @@ describe("Raithu Palu - Billing and Payment Tests", () => {
       Payment.findById.mockReturnValue(
         queryResult(payment)
       );
+
+      Payment.findOne.mockReturnValue(
+  sortedQueryResult(payment)
+);
 
       const response = await request(app)
         .patch(`/api/v1/admin/payments/${PAYMENT_ID}/reverse`)

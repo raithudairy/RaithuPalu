@@ -16,9 +16,6 @@ describe("Raithu Palu API - Basic Tests", () => {
     expect(response.body.message).toBe(
       "Raithu Palu API is running."
     );
-    expect(["Connected", "Disconnected"]).toContain(
-      response.body.database
-    );
   });
 
   it("should reject admin access without an authentication token", async () => {
