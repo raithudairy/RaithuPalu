@@ -58,4 +58,26 @@ describe("Raithu Palu API - Basic Tests", () => {
     expect(response.status).toBe(401);
     expect(response.body.success).toBe(false);
   });
+
+  it("should rate-limit password reset requests after 10 requests from the same IP", async () => {
+    const testIp = "198.51.100.42";
+
+    for (let i = 1; i <= 10; i += 1) {
+      const response = await request(app)
+        .post("/api/v1/auth/forgot-password")
+        .set("X-Forwarded-For", testIp)
+        .send({ mobile: "123" });
+
+      expect(response.status).toBe(200);
+      expect(response.body.success).toBe(true);
+    }
+
+    const blockedResponse = await request(app)
+      .post("/api/v1/auth/forgot-password")
+      .set("X-Forwarded-For", testIp)
+      .send({ mobile: "123" });
+
+    expect(blockedResponse.status).toBe(429);
+    expect(blockedResponse.body.success).toBe(false);
+  });
 });

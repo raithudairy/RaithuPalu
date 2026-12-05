@@ -6,6 +6,8 @@ import Payment from "../models/Payment.js";
 import CustomerAccount from "../models/CustomerAccount.js";
 import CustomerCreditTransaction from "../models/CustomerCreditTransaction.js";
 import { notifyCustomer } from "../services/notificationService.js";
+import { sendPaymentReceiptEmail } from "../services/emailService.js";
+import { generatePaymentReceiptPdfBuffer } from "./pdfController.js";
 
 const toPaise = (rupees) => Math.round(Number(rupees) * 100);
 const toRupees = (paise) => Number((paise / 100).toFixed(2));
@@ -334,6 +336,32 @@ export const recordPayment = async (req, res) => {
         message: `Your payment of Rs. ${Number(result.payment.amountReceived || amount).toFixed(2)} has been recorded.`,
         metadata: { paymentId: String(result.payment._id) },
       });
+
+      // Generate and email the receipt only for a newly recorded payment.
+      // Never send another receipt email for an idempotent replay.
+      try {
+        const { buffer, filename } = await generatePaymentReceiptPdfBuffer(
+          result.payment._id,
+          customerId
+        );
+
+        const frontendUrl = (
+          process.env.CLIENT_URL || "http://localhost:5173"
+        ).replace(/\/+$/, "");
+
+        await sendPaymentReceiptEmail({
+          userId: customerId,
+          payment: result.payment,
+          pdfBuffer: buffer,
+          pdfFilename: filename,
+          receiptUrl: `${frontendUrl}/customer/payments`,
+        });
+      } catch (emailError) {
+        console.error(
+          "Payment receipt email delivery failed:",
+          emailError.message
+        );
+      }
     }
 
     return res.status(result.replayed ? 200 : 201).json({

@@ -10,6 +10,8 @@ import User from "../models/User.js";
 import {
   sendEmailVerificationCode,
   sendNotificationEmail,
+  sendBillEmail,
+  sendPaymentReceiptEmail,
 } from "../services/emailService.js";
 
 const BREVO_EMAIL_URL = "https://api.brevo.com/v3/smtp/email";
@@ -247,4 +249,204 @@ describe("emailService Brevo delivery", () => {
     });
     expect(globalThis.fetch).not.toHaveBeenCalled();
   });
+
+  it("sends a bill email with the correct customer and PDF attachment", async () => {
+    mockCustomer({
+      fullName: "Test Customer",
+      email: "customer@example.test",
+      emailVerified: true,
+    });
+
+    const pdfBuffer = Buffer.from("%PDF-test-bill");
+
+    const result = await sendBillEmail({
+      userId: "customer-id",
+      bill: {
+        customer: "customer-id",
+        billingMonth: 12,
+        billingYear: 2026,
+      },
+      pdfBuffer,
+      pdfFilename: "bill-12-2026.pdf",
+      billUrl: "https://example.test/customer/bills",
+    });
+
+    expect(result).toEqual({
+      sent: true,
+      messageId: "brevo-message-id",
+    });
+
+    expect(User.findOne).toHaveBeenCalledWith({
+      _id: "customer-id",
+      role: "CUSTOMER",
+      status: "ACTIVE",
+      emailVerified: true,
+    });
+
+    const { payload } = getFetchRequest();
+
+    expect(payload.to).toEqual([
+      { email: "customer@example.test" },
+    ]);
+
+    expect(payload.attachment).toEqual([
+      {
+        name: "bill-12-2026.pdf",
+        content: pdfBuffer.toString("base64"),
+      },
+    ]);
+
+    expect(payload.subject).toContain("12/2026");
+    expect(payload.htmlContent).toContain(
+      "https://example.test/customer/bills"
+    );
+  });
+
+  it("sends a payment receipt email with the correct customer and PDF attachment", async () => {
+    mockCustomer({
+      fullName: "Test Customer",
+      email: "customer@example.test",
+      emailVerified: true,
+    });
+
+    const pdfBuffer = Buffer.from("%PDF-test-receipt");
+
+    const result = await sendPaymentReceiptEmail({
+      userId: "customer-id",
+      payment: {
+        customer: "customer-id",
+        amountReceived: 500,
+      },
+      pdfBuffer,
+      pdfFilename: "receipt-001.pdf",
+      receiptUrl: "https://example.test/customer/payments",
+    });
+
+    expect(result).toEqual({
+      sent: true,
+      messageId: "brevo-message-id",
+    });
+
+    expect(User.findOne).toHaveBeenCalledWith({
+      _id: "customer-id",
+      role: "CUSTOMER",
+      status: "ACTIVE",
+      emailVerified: true,
+    });
+
+    const { payload } = getFetchRequest();
+
+    expect(payload.to).toEqual([
+      { email: "customer@example.test" },
+    ]);
+
+    expect(payload.attachment).toEqual([
+      {
+        name: "receipt-001.pdf",
+        content: pdfBuffer.toString("base64"),
+      },
+    ]);
+
+    expect(payload.textContent).toContain("Rs. 500.00");
+    expect(payload.htmlContent).toContain(
+      "https://example.test/customer/payments"
+    );
+  });
+
+  it("does not send a bill PDF when customer ownership does not match", async () => {
+    const result = await sendBillEmail({
+      userId: "customer-id",
+      bill: {
+        customer: "another-customer-id",
+        billingMonth: 12,
+        billingYear: 2026,
+      },
+      pdfBuffer: Buffer.from("%PDF-test"),
+      pdfFilename: "bill.pdf",
+      billUrl: "https://example.test/customer/bills",
+    });
+
+    expect(result).toEqual({
+      skipped: true,
+      reason: "Bill does not belong to the recipient customer.",
+    });
+
+    expect(User.findOne).not.toHaveBeenCalled();
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
+
+  it("does not send a payment receipt when customer ownership does not match", async () => {
+    const result = await sendPaymentReceiptEmail({
+      userId: "customer-id",
+      payment: {
+        customer: "another-customer-id",
+        amountReceived: 500,
+      },
+      pdfBuffer: Buffer.from("%PDF-test"),
+      pdfFilename: "receipt.pdf",
+      receiptUrl: "https://example.test/customer/payments",
+    });
+
+    expect(result).toEqual({
+      skipped: true,
+      reason: "Payment does not belong to the recipient customer.",
+    });
+
+    expect(User.findOne).not.toHaveBeenCalled();
+    expect(globalThis.fetch).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["bill", sendBillEmail],
+    ["payment receipt", sendPaymentReceiptEmail],
+  ])(
+    "does not send a %s email when the customer is inactive or unverified",
+    async (type, sendEmail) => {
+      mockCustomer(null);
+
+      const document =
+        type === "bill"
+          ? {
+              customer: "customer-id",
+              billingMonth: 12,
+              billingYear: 2026,
+            }
+          : {
+              customer: "customer-id",
+              amountReceived: 500,
+            };
+
+      const result =
+        type === "bill"
+          ? await sendEmail({
+              userId: "customer-id",
+              bill: document,
+              pdfBuffer: Buffer.from("%PDF-test"),
+              pdfFilename: "bill.pdf",
+              billUrl: "https://example.test/customer/bills",
+            })
+          : await sendEmail({
+              userId: "customer-id",
+              payment: document,
+              pdfBuffer: Buffer.from("%PDF-test"),
+              pdfFilename: "receipt.pdf",
+              receiptUrl: "https://example.test/customer/payments",
+            });
+
+      expect(result).toEqual({
+        skipped: true,
+        reason: "Customer email is not verified.",
+      });
+
+      expect(User.findOne).toHaveBeenCalledWith({
+        _id: "customer-id",
+        role: "CUSTOMER",
+        status: "ACTIVE",
+        emailVerified: true,
+      });
+
+      expect(globalThis.fetch).not.toHaveBeenCalled();
+    }
+  );
+
 });

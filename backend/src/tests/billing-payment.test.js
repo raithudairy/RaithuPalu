@@ -88,6 +88,7 @@ const adminUser = {
   mobile: "9876543210",
   role: "ADMIN",
   status: "ACTIVE",
+  tokenVersion: 0,
 };
 
 const customerUser = {
@@ -96,16 +97,17 @@ const customerUser = {
   mobile: "9876543211",
   role: "CUSTOMER",
   status: "ACTIVE",
+  tokenVersion: 0,
 };
 
 const adminToken = jwt.sign(
-  { userId: ADMIN_ID },
+  { userId: ADMIN_ID, tokenVersion: 0 },
   process.env.JWT_SECRET,
   { expiresIn: "1h" }
 );
 
 const customerToken = jwt.sign(
-  { userId: CUSTOMER_ID },
+  { userId: CUSTOMER_ID, tokenVersion: 0 },
   process.env.JWT_SECRET,
   { expiresIn: "1h" }
 );
@@ -780,8 +782,8 @@ describe("Raithu Palu - Billing and Payment Tests", () => {
       );
 
       Payment.findOne.mockReturnValue(
-  sortedQueryResult(payment)
-);
+        sortedQueryResult(payment)
+      );
 
       Bill.findById = vi.fn().mockReturnValue(
         queryResult(bill)
@@ -839,8 +841,8 @@ describe("Raithu Palu - Billing and Payment Tests", () => {
       );
 
       Payment.findOne.mockReturnValue(
-  sortedQueryResult(payment)
-);
+        sortedQueryResult(payment)
+      );
 
       const response = await request(app)
         .patch(`/api/v1/admin/payments/${PAYMENT_ID}/reverse`)
