@@ -1,17 +1,21 @@
 
 import express from "express";
-
 import {
   registerCustomer,
   loginUser,
+  forgotPassword,
+  verifyResetOtp,
+  resetPassword,
 } from "../controllers/authController.js";
 
 const router = express.Router();
 
-// Customer registration
 router.post("/register", registerCustomer);
-
-// Customer and admin login
 router.post("/login", loginUser);
+
+// Customer password reset
+router.post("/forgot-password", forgotPassword);
+router.post("/verify-reset-otp", verifyResetOtp);
+router.post("/reset-password", resetPassword);
 
 export default router;

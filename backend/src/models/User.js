@@ -81,6 +81,12 @@ const userSchema = new mongoose.Schema(
       required: true,
     },
 
+    tokenVersion: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+
     milkSchedule: {
       type: milkScheduleSchema,
       default: () => ({}),
@@ -110,6 +116,7 @@ userSchema.set("toJSON", {
   transform: function (doc, ret) {
     delete ret.password;
     delete ret.__v;
+    delete ret.tokenVersion;
     return ret;
   },
 });

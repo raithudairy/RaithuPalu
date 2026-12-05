@@ -18,20 +18,21 @@ const ADMIN_ID = "507f1f77bcf86cd799439011";
 const CUSTOMER_ID = "507f1f77bcf86cd799439012";
 const INACTIVE_ID = "507f1f77bcf86cd799439013";
 
-const createToken = (userId, expiresIn = "1h") => {
+const createToken = (userId, expiresIn = "1h", tokenVersion = 0) => {
   return jwt.sign(
-    { userId },
+    { userId, tokenVersion },
     process.env.JWT_SECRET,
     { expiresIn }
   );
 };
 
-const createUser = (id, role, status = "ACTIVE") => ({
+const createUser = (id, role, status = "ACTIVE", tokenVersion = 0) => ({
   _id: id,
   fullName: role === "ADMIN" ? "Test Admin" : "Test Customer",
   mobile: role === "ADMIN" ? "9876543210" : "9876543211",
   role,
-  status
+  status,
+  tokenVersion
 });
 
 const mockAuthenticatedUser = (user) => {
@@ -135,6 +136,36 @@ describe("Raithu Palu API - Authentication and Role Tests", () => {
     const response = await request(app)
       .get("/api/v1/admin/me")
       .set("Authorization", `Bearer ${token}`);
+
+    expect(response.status).toBe(401);
+    expect(response.body.success).toBe(false);
+  });
+
+  it("should reject a token without a tokenVersion claim", async () => {
+    mockAuthenticatedUser(createUser(ADMIN_ID, "ADMIN"));
+
+    const legacyToken = jwt.sign(
+      { userId: ADMIN_ID },
+      process.env.JWT_SECRET,
+      { expiresIn: "1h" }
+    );
+
+    const response = await request(app)
+      .get("/api/v1/admin/me")
+      .set("Authorization", `Bearer ${legacyToken}`);
+
+    expect(response.status).toBe(401);
+    expect(response.body.success).toBe(false);
+  });
+
+  it("should reject a token with an outdated tokenVersion", async () => {
+    mockAuthenticatedUser(createUser(ADMIN_ID, "ADMIN", "ACTIVE", 1));
+
+    const oldToken = createToken(ADMIN_ID, "1h", 0);
+
+    const response = await request(app)
+      .get("/api/v1/admin/me")
+      .set("Authorization", `Bearer ${oldToken}`);
 
     expect(response.status).toBe(401);
     expect(response.body.success).toBe(false);

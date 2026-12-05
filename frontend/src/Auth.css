@@ -175,3 +175,42 @@ html[data-theme="dark"] .not-found p,
 body[data-theme="dark"] .not-found p {
   color: var(--theme-muted, #aab9ae);
 }
+.forgot-password-link {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -8px;
+}
+
+.forgot-password-link a {
+  color: #1e7a3d;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.forgot-password-link a:hover {
+  text-decoration: underline;
+}
+
+.auth-success {
+  padding: 12px 13px;
+  margin-bottom: 14px;
+  border: 1px solid #b9dfc2;
+  border-radius: 8px;
+  color: #216b35;
+  background: #effaf1;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+html[data-theme="dark"] .forgot-password-link a,
+body[data-theme="dark"] .forgot-password-link a {
+  color: #9bd5a7;
+}
+
+html[data-theme="dark"] .auth-success,
+body[data-theme="dark"] .auth-success {
+  color: #b8e8c1;
+  background: #203a28;
+  border-color: #41694b;
+}

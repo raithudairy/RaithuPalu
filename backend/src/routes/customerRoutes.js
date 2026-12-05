@@ -5,6 +5,7 @@ import User from "../models/User.js";
 import EmailVerification from "../models/EmailVerification.js";
 import crypto from "node:crypto";
 import { sendEmailVerificationCode } from "../services/emailService.js";
+import { sendRegistrationConfirmationEmail } from "../services/emailService.js";
 
 const router = express.Router();
 
@@ -80,9 +81,13 @@ router.post("/email-verification/verify", protect, authorize("CUSTOMER"), async 
     if (duplicate) return res.status(409).json({ success: false, message: "This email address is already associated with another account." });
 
     customer.email = email;
-    customer.emailVerified = true;
-    await customer.save();
-    await EmailVerification.deleteOne({ _id: challenge._id });
+customer.emailVerified = true;
+await customer.save();
+await EmailVerification.deleteOne({ _id: challenge._id });
+
+// Send confirmation only after email verification succeeds.
+// This is best-effort and must not invalidate verification.
+await sendRegistrationConfirmationEmail(customer);
     return res.status(200).json({
       success: true,
       message: "Email address verified successfully.",

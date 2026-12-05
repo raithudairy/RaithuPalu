@@ -43,7 +43,8 @@ const adminUser = {
   fullName: "Test Admin",
   mobile: "9876543210",
   role: "ADMIN",
-  status: "ACTIVE"
+  status: "ACTIVE",
+  tokenVersion: 0
 };
 
 const customerUser = {
@@ -55,12 +56,13 @@ const customerUser = {
   milkSchedule: {
     morning: 1,
     evening: 0.5
-  }
+  },
+  tokenVersion: 0
 };
 
 const createToken = (userId) =>
   jwt.sign(
-    { userId },
+    { userId, tokenVersion: 0 },
     process.env.JWT_SECRET,
     { expiresIn: "1h" }
   );

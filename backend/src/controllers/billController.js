@@ -7,6 +7,8 @@ import BillAdjustment from "../models/BillAdjustment.js";
 import CustomerAccount from "../models/CustomerAccount.js";
 import CustomerCreditTransaction from "../models/CustomerCreditTransaction.js";
 import { notifyCustomer } from "../services/notificationService.js";
+import { sendBillEmail } from "../services/emailService.js";
+import { generateBillPdfBuffer } from "./pdfController.js";
 
 const toPaise = (amount) => Math.round(Number(amount || 0) * 100);
 const toRupees = (paise) => Number((paise / 100).toFixed(2));
@@ -305,9 +307,12 @@ export const generateMonthlyBill = async (req, res) => {
 
   try {
     let generatedBill;
-    let creditSummary;
+let creditSummary;
+let billCreatedThisRequest = false;
 
-    await session.withTransaction(async () => {
+await session.withTransaction(async () => {
+  // Reset on transaction callback retries.
+  billCreatedThisRequest = false;
       const customer = await User.findOne({
         _id: customerId,
         role: "CUSTOMER",
@@ -699,7 +704,7 @@ export const generateMonthlyBill = async (req, res) => {
         ],
         { session }
       );
-
+      billCreatedThisRequest = true;
       // Link and apply adjustments only after the bill has been created.
       for (const item of snapshots) {
         const adjustment = item.adjustment;
@@ -778,6 +783,33 @@ export const generateMonthlyBill = async (req, res) => {
       message: `Your ${generatedBill.billingMonth}/${generatedBill.billingYear} bill has been generated or updated. Amount due: Rs. ${Number(generatedBill.statementTotalDue || generatedBill.periodAmountDue || 0).toFixed(2)}.`,
       metadata: { billId: String(generatedBill._id), billingMonth: generatedBill.billingMonth, billingYear: generatedBill.billingYear },
     });
+
+    // Send the detailed bill PDF after the database transaction commits.
+    // Email failure must never undo successful bill generation.
+    if (billCreatedThisRequest) {
+    try {
+      const { buffer, filename } = await generateBillPdfBuffer(
+        generatedBill._id,
+        customerId
+      );
+
+      const frontendUrl = (
+        process.env.CLIENT_URL || "http://localhost:5173"
+      ).replace(/\/+$/, "");
+
+      await sendBillEmail({
+        userId: customerId,
+        bill: generatedBill,
+        pdfBuffer: buffer,
+        pdfFilename: filename,
+        billUrl: `${frontendUrl}/customer/bills`,
+      });
+    } catch (emailError) {
+      console.error(
+        "Generated bill email delivery failed:",
+        emailError.message
+      );
+    }}
 
     return res.status(201).json({
       success: true,

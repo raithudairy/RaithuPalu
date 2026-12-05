@@ -37,6 +37,7 @@ import AdminLayout from './layouts/AdminLayout'
 import { CustomerLayout, CustomerPage } from './pages/customer/CustomerPortal'
 import CustomerProfile from './pages/customer/CustomerProfile'
 import heroImage from './assets/raithu-hero.png'
+import ForgotPasswordPage from './pages/ForgotPasswordPage'
 
 import './App.css'
 import './Auth.css'
@@ -478,7 +479,11 @@ function AccessPage({ mode }) {
               required
             />
           </label>
-
+                    {!isRegister && (
+            <div className="forgot-password-link">
+              <Link to="/forgot-password">Forgot password?</Link>
+            </div>
+          )}
           {isRegister && (
             <label>
               Confirm password
@@ -583,7 +588,7 @@ function AppRoutes() {
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<AccessPage mode="login" />} />
       <Route path="/register" element={<AccessPage mode="register" />} />
-
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       {/* Admin protected routes */}
       <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
         <Route

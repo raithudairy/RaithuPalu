@@ -37,6 +37,18 @@ export const protect = async (req, res, next) => {
       });
     }
 
+    // Tokens must carry a version. Missing DB values on older user records
+    // are treated as version 0 until the schema default is persisted.
+    if (
+      !Number.isInteger(decoded.tokenVersion) ||
+      decoded.tokenVersion !== (user.tokenVersion ?? 0)
+    ) {
+      return res.status(401).json({
+        success: false,
+        message: "Your session is no longer valid. Please log in again.",
+      });
+    }
+
     if (user.status !== "ACTIVE") {
       return res.status(403).json({
         success: false,

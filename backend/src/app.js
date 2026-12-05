@@ -19,9 +19,22 @@ import dashboardRoutes from "./routes/dashboardRoutes.js";
 import customerDashboardRoutes from "./routes/customerDashboardRoutes.js";
 import customerMilkEntryRoutes from "./routes/customerMilkEntryRoutes.js";
 import notificationRoutes from "./routes/notificationRoutes.js";
-
+import { rateLimit } from "express-rate-limit";
 const app = express();
+// Render runs behind a reverse proxy.
+// Trust the nearest proxy so rate limiting uses the client's IP.
+app.set("trust proxy", 1);
 
+const passwordResetLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: "Too many password reset requests. Please try again later.",
+  },
+});
 app.use(helmet());
 
 app.use(
@@ -65,6 +78,10 @@ app.use("/api/v1/admin/dashboard", dashboardRoutes);
 app.use("/api/v1/customer/dashboard", customerDashboardRoutes);
 app.use("/api/v1/customer/milk-entries", customerMilkEntryRoutes);
 app.use("/api/v1/notifications", notificationRoutes);
+
+app.use("/api/v1/auth/forgot-password", passwordResetLimiter);
+app.use("/api/v1/auth/verify-reset-otp", passwordResetLimiter);
+app.use("/api/v1/auth/reset-password", passwordResetLimiter);
 
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/customer", customerRoutes);
